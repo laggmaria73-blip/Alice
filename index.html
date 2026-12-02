@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6B9080">
+  <meta name="description" content="Alice Wellness, votre espace bien-être pour suivre votre hydratation, votre activité, votre nutrition et votre sommeil en toute simplicité.">
+  <title>Alice Wellness — Votre équilibre, au quotidien</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Bibliothèque d’icônes SVG locales : aucune ressource externe n’est nécessaire. -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C11 3 5 7 5 13c0 3 2 5 5 5 6 0 9-6 10-14Z"/><path d="M4 21c2-6 6-10 12-13"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M9 16a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4Z"/><path d="M20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3Z"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/><path d="M17 3v4M15 5h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H4v16h5M14 8l4 4-4 4M8 12h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/><path d="m20 2 .5 1.5L22 4l-1.5.5L20 6l-.5-1.5L18 4l1.5-.5Z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 14a6 6 0 0 1 6-6v3a3 3 0 0 0-3 3h3v6H4Z"/><path d="M15 8a6 6 0 0 1 6 6v3h-6v-6h3a3 3 0 0 0-3-3Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M13 2s1 5-3 8c-2-2-3-4-3-4s-5 5-5 10a10 10 0 0 0 20 0c0-6-4-10-9-14Z"/><path d="M12 13s3 3 3 5a3 3 0 0 1-6 0c0-2 3-5 3-5Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3c5-3 9 3 14 0v11c-5 3-9-3-14 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 5 3 11 8 15 5-4 12-10 8-15Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M8 9a5 5 0 0 1 8 0M12 9l2-2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M21 18v-7H3M3 15h18M7 11V8h4a3 3 0 0 1 3 3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- Navigation principale -->
+  <header class="site-header">
+    <div class="nav-shell container">
+      <button class="brand" type="button" data-view="accueil" aria-label="Alice Wellness, retour à l’accueil">
+        <span class="brand-mark"><svg class="icon"><use href="#i-leaf"></use></svg></span>
+        <span class="brand-name">Alice<span>WELLNESS</span></span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a class="nav-link is-active" href="#accueil" data-view="accueil" aria-current="page">Accueil</a>
+        <a class="nav-link" href="#tableau-de-bord" data-view="dashboard">Tableau de bord</a>
+        <a class="nav-link" href="#recettes" data-view="recettes">Recettes</a>
+        <a class="nav-link" href="#sport" data-view="sport">Sport</a>
+        <a class="nav-link" href="#detente" data-view="detente">Détente &amp; Sommeil</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="profile-button" id="openProfile" type="button" aria-label="Connexion / Profil">
+          <svg class="icon"><use href="#i-user"></use></svg>
+          <span>Connexion / Profil</span>
+        </button>
+        <div class="connected-profile" id="connectedProfile" hidden>
+          <button class="connected-copy" id="editProfileButton" type="button" aria-label="Modifier mon profil">
+            <strong id="headerFirstName">Alice</strong>
+            <span id="headerGoal">Gestion du stress</span>
+          </button>
+          <button class="icon-button" id="logoutButton" type="button" aria-label="Se déconnecter" title="Se déconnecter">
+            <svg class="icon"><use href="#i-logout"></use></svg>
+          </button>
+        </div>
+        <button class="burger-button icon-button" id="burgerButton" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile" hidden>
+      <a class="mobile-link is-active" href="#accueil" data-view="accueil" aria-current="page">Accueil</a>
+      <a class="mobile-link" href="#tableau-de-bord" data-view="dashboard">Tableau de bord</a>
+      <a class="mobile-link" href="#recettes" data-view="recettes">Recettes</a>
+      <a class="mobile-link" href="#sport" data-view="sport">Sport</a>
+      <a class="mobile-link" href="#detente" data-view="detente">Détente &amp; Sommeil</a>
+      <button class="mobile-profile-link" id="mobileProfileButton" type="button">Mon profil</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. Accueil -->
+    <section class="view is-active" id="view-accueil" data-panel="accueil" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-orb hero-orb-one"></div>
+        <div class="hero-orb hero-orb-two"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><svg class="icon"><use href="#i-sparkles"></use></svg> Votre bulle de bien-être</span>
+            <h1 id="home-title">Retrouvez votre équilibre,<br><span>un petit geste à la fois.</span></h1>
+            <p>Corps, esprit, nutrition et sommeil : Alice Wellness vous accompagne avec douceur vers une routine qui vous ressemble.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-view="dashboard">Ouvrir mon tableau de bord <svg class="icon"><use href="#i-arrow"></use></svg></button>
+              <button class="button button-ghost" type="button" data-view="recettes">Explorer les recettes</button>
+            </div>
+            <div class="hero-reassurance">
+              <span><svg class="icon"><use href="#i-check"></use></svg> 100 % gratuit</span>
+              <span><svg class="icon"><use href="#i-shield"></use></svg> Données privées</span>
+              <span><svg class="icon"><use href="#i-heart"></use></svg> À votre rythme</span>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-halo"></div>
+            <svg class="hero-plant" viewBox="0 0 320 360" fill="none">
+              <path d="M157 330c-4-75 8-154 7-230" stroke="#5E7F6F" stroke-width="5" stroke-linecap="round"/>
+              <path d="M163 247c-45-3-83-33-93-76 47-7 88 20 93 76Z" fill="#A4C3B2"/>
+              <path d="M165 197c3-48 33-87 80-100 8 47-23 88-80 100Z" fill="#6B9080"/>
+              <path d="M160 146c-34-13-53-43-51-81 36 9 57 38 51 81Z" fill="#C9DDD2"/>
+              <path d="M161 292c32-13 63-43 68-81-39 1-65 32-68 81Z" fill="#A4C3B2"/>
+              <path d="M86 330h147" stroke="#6B9080" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+              <circle cx="257" cy="65" r="27" fill="#F4D7C9" opacity=".8"/>
+              <circle cx="57" cy="174" r="13" fill="#F4D7C9" opacity=".9"/>
+            </svg>
+            <div class="floating-card floating-card-top"><span class="floating-icon coral"><svg class="icon"><use href="#i-heart"></use></svg></span><div><strong>Prenez soin de vous</strong><small>Chaque jour compte</small></div></div>
+            <div class="floating-card floating-card-bottom"><span class="floating-icon sage"><svg class="icon"><use href="#i-leaf"></use></svg></span><div><strong>Votre routine, à votre rythme</strong><small>Simple. Douce. Durable.</small></div></div>
+            <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section home-pillars">
+        <div class="section-heading centered">
+          <span class="eyebrow">Les 4 piliers de votre bien-être</span>
+          <h2>Un équilibre qui commence par de petites habitudes</h2>
+          <p>Explorez chaque pilier et composez une routine adaptée à vos besoins.</p>
+        </div>
+        <div class="pillar-grid">
+          <button class="pillar-card water-pillar" type="button" data-view="dashboard" data-focus="waterCard">
+            <span class="pillar-icon"><svg class="icon"><use href="#i-drop"></use></svg></span>
+            <span class="pillar-number">01</span>
+            <strong>Hydratation</strong>
+            <span>Suivez votre consommation d’eau et atteignez votre objectif quotidien.</span>
+            <span class="card-link">Suivre mon hydratation <svg class="icon"><use href="#i-arrow"></use></svg></span>
+          </button>
+          <button class="pillar-card food-pillar" type="button" data-view="recettes">
+            <span class="pillar-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <span class="pillar-number">02</span>
+            <strong>Nutrition</strong>
+            <span>Découvrez des recettes équilibrées, savoureuses et faciles à préparer.</span>
+            <span class="card-link">Trouver une recette <svg class="icon"><use href="#i-arrow"></use></svg></span>
+          </button>
+          <button class="pillar-card sport-pillar" type="button" data-view="sport">
+            <span class="pillar-icon"><svg class="icon"><use href="#i-dumbbell"></use></svg></span>
+            <span class="pillar-number">03</span>
+            <strong>Activité physique</strong>
+            <span>Bougez à votre manière avec des exercices adaptés et un chronomètre.</span>
+            <span class="card-link">Commencer une séance <svg class="icon"><use href="#i-arrow"></use></svg></span>
+          </button>
+          <button class="pillar-card sleep-pillar" type="button" data-view="detente">
+            <span class="pillar-icon"><svg class="icon"><use href="#i-moon"></use></svg></span>
+            <span class="pillar-number">04</span>
+            <strong>Sommeil</strong>
+            <span>Ralentissez, respirez et préparez une nuit plus réparatrice.</span>
+            <span class="card-link">Me détendre <svg class="icon"><use href="#i-arrow"></use></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container section quote-section">
+        <div class="quote-card">
+          <div class="quote-decoration"><svg class="icon"><use href="#i-quote"></use></svg></div>
+          <div class="quote-content">
+            <span class="eyebrow">Le petit conseil du jour</span>
+            <blockquote id="dailyQuote">« Prendre soin de soi n’est pas une récompense après avoir tout accompli. C’est le début de tout. »</blockquote>
+            <p id="quoteSource">— Alice Wellness</p>
+          </div>
+          <button class="button button-light" id="newQuoteButton" type="button"><svg class="icon"><use href="#i-sparkles"></use></svg> Une autre inspiration</button>
+        </div>
+      </div>
+
+      <div class="container section home-cta">
+        <div>
+          <span class="eyebrow">Votre espace personnel</span>
+          <h2>Des progrès mesurables, sans pression.</h2>
+          <p>Créez votre profil et gardez une trace de vos habitudes, jour après jour.</p>
+        </div>
+        <button class="button button-primary" type="button" id="homeProfileButton">Créer mon profil <svg class="icon"><use href="#i-arrow"></use></svg></button>
+      </div>
+    </section>
+
+    <!-- 2. Tableau de bord -->
+    <section class="view" id="view-dashboard" data-panel="dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="page-hero compact-hero">
+        <div class="container page-hero-inner">
+          <div>
+            <span class="eyebrow"><svg class="icon"><use href="#i-grid"></use></svg> Votre espace personnel</span>
+            <h1 id="dashboard-title"><span id="dashboardGreeting">Bonjour</span>, <span id="dashboardFirstName">bienvenue</span> <span class="title-accent">!</span></h1>
+            <p id="dashboardIntro">Chaque petit geste compte. Voici votre point du jour.</p>
+          </div>
+          <div class="today-chip"><svg class="icon"><use href="#i-calendar"></use></svg><span id="todayLabel"></span></div>
+        </div>
+      </div>
+
+      <div class="container dashboard-content">
+        <div class="daily-overview card">
+          <div class="overview-copy">
+            <span class="eyebrow">Résumé des progrès du jour</span>
+            <h2>Votre élan du jour</h2>
+            <p>L’équilibre se construit en combinant hydratation et mouvement. Votre objectif sportif quotidien est fixé à 30 minutes.</p>
+            <div class="overview-message" id="overviewMessage"><svg class="icon"><use href="#i-sparkles"></use></svg> Une belle journée pour prendre soin de vous.</div>
+          </div>
+          <div class="overview-progress">
+            <div class="progress-ring" id="globalRing" style="--ring-value: 0deg"><div><strong id="globalPercent">0 %</strong><span>du quotidien</span></div></div>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card card">
+            <span class="summary-icon water"><svg class="icon"><use href="#i-drop"></use></svg></span>
+            <div><span>Eau bue aujourd’hui</span><strong id="summaryWater">0 <small>ml</small></strong><p>Objectif : 2 000 ml</p></div>
+          </article>
+          <article class="summary-card card">
+            <span class="summary-icon coral"><svg class="icon"><use href="#i-dumbbell"></use></svg></span>
+            <div><span>Minutes de sport aujourd’hui</span><strong id="summarySport">0 <small>min</small></strong><p id="summarySportNote">Objectif : 30 minutes</p></div>
+          </article>
+          <article class="summary-card card">
+            <span class="summary-icon lavender"><svg class="icon"><use href="#i-scale"></use></svg></span>
+            <div><span>Dernier IMC enregistré</span><strong id="summaryBmi">—</strong><p id="summaryBmiNote">Ajoutez votre première mesure</p></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card tracker-card" id="waterCard">
+            <div class="card-heading">
+              <div><span class="eyebrow">Pilier 01</span><h2><svg class="icon heading-icon water-text"><use href="#i-drop"></use></svg> Mon hydratation</h2></div>
+              <span class="mini-badge water-badge">Objectif 2 L</span>
+            </div>
+            <p class="card-description">Un verre après l’autre, offrez à votre corps l’hydratation dont il a besoin.</p>
+            <div class="water-total"><strong id="waterAmount">0</strong><span>ml sur 2 000 ml</span><b id="waterPercent">0 %</b></div>
+            <div class="water-track" id="waterProgress" role="progressbar" aria-label="Progression de l’hydratation" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0"><span id="waterProgressFill"></span></div>
+            <div class="water-markers"><span>0</span><span>1 000 ml</span><span>2 000 ml</span></div>
+            <div class="water-actions">
+              <button class="button button-soft" type="button" data-add-water="250"><svg class="icon"><use href="#i-plus"></use></svg> 250 ml</button>
+              <button class="button button-primary" type="button" data-add-water="500"><svg class="icon"><use href="#i-plus"></use></svg> 500 ml</button>
+              <button class="button button-text" type="button" id="resetWaterButton"><svg class="icon"><use href="#i-reset"></use></svg> Réinitialiser</button>
+            </div>
+            <p class="micro-note"><svg class="icon"><use href="#i-info"></use></svg> Le compteur se réinitialise automatiquement chaque nouveau jour.</p>
+          </article>
+
+          <article class="card tracker-card" id="sportTrackerCard">
+            <div class="card-heading">
+              <div><span class="eyebrow">Pilier 03</span><h2><svg class="icon heading-icon coral-text"><use href="#i-dumbbell"></use></svg> Mes séances</h2></div>
+              <span class="mini-badge coral-badge"><strong id="totalMinutes">0</strong> min au total</span>
+            </div>
+            <form id="sessionForm" class="session-form">
+              <div class="field"><label for="activityName">Activité réalisée</label><input id="activityName" name="activity" type="text" list="activitySuggestions" placeholder="Ex. Marche rapide" minlength="2" maxlength="60" required><datalist id="activitySuggestions"><option value="Marche rapide"></option><option value="Course à pied"></option><option value="Natation"></option><option value="Vélo"></option><option value="Renforcement musculaire"></option><option value="Yoga doux"></option></datalist></div>
+              <div class="form-row">
+                <div class="field"><label for="activityDuration">Durée (minutes)</label><input id="activityDuration" name="duration" type="number" min="1" max="1440" placeholder="30" required></div>
+                <div class="field"><label for="activityDate">Date</label><input id="activityDate" name="date" type="date" required></div>
+              </div>
+              <button class="button button-primary button-full" type="submit"><svg class="icon"><use href="#i-plus"></use></svg> Enregistrer la séance</button>
+            </form>
+            <div class="history-heading"><h3>Historique des séances</h3><span id="sessionCount">0 séance</span></div>
+            <div class="session-list" id="sessionList"></div>
+          </article>
+
+          <article class="card tracker-card bmi-card" id="bmiCard">
+            <div class="card-heading">
+              <div><span class="eyebrow">Votre repère</span><h2><svg class="icon heading-icon lavender-text"><use href="#i-scale"></use></svg> Calculateur d’IMC</h2></div>
+              <span class="mini-badge lavender-badge">Indice de masse corporelle</span>
+            </div>
+            <div class="bmi-layout">
+              <form id="bmiForm" class="bmi-form" novalidate>
+                <div class="form-row">
+                  <div class="field"><label for="weightInput">Poids</label><div class="input-with-unit"><input id="weightInput" type="number" min="20" max="400" step="0.1" inputmode="decimal" placeholder="Ex. 64" required><span>kg</span></div></div>
+                  <div class="field"><label for="heightInput">Taille</label><div class="input-with-unit"><input id="heightInput" type="number" min="100" max="250" step="0.1" inputmode="decimal" placeholder="Ex. 168" required><span>cm</span></div></div>
+                </div>
+                <p class="field-error" id="bmiError" role="alert" hidden></p>
+                <button class="button button-primary button-full" type="submit"><svg class="icon"><use href="#i-plus"></use></svg> Enregistrer la mesure</button>
+                <p class="micro-note">L’IMC est un indicateur général, pas un diagnostic. Il ne remplace pas l’avis d’un professionnel de santé.</p>
+              </form>
+              <div class="bmi-result" id="bmiResult" aria-live="polite">
+                <span class="bmi-result-label">Votre IMC</span>
+                <strong class="bmi-value" id="bmiValue">—</strong>
+                <span class="status-badge neutral-badge" id="bmiBadge">En attente de mesure</span>
+                <div class="bmi-gauge" aria-hidden="true"><span class="gauge-under"></span><span class="gauge-normal"></span><span class="gauge-over"></span><span class="gauge-obese"></span><i id="bmiMarker"></i></div>
+                <div class="gauge-labels"><span>&lt; 18,5</span><span>18,5 – 24,9</span><span>25 – 29,9</span><span>30 +</span></div>
+                <p id="bmiAdvice">Renseignez votre poids et votre taille pour découvrir votre IMC.</p>
+              </div>
+            </div>
+            <div class="history-heading bmi-history-heading"><h3>Historique des mesures</h3><button class="button button-text small" type="button" id="clearBmiHistoryButton" hidden>Effacer l’historique</button></div>
+            <div class="bmi-history" id="bmiHistory"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Recettes -->
+    <section class="view" id="view-recettes" data-panel="recettes" aria-labelledby="recipes-title" hidden>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div><span class="eyebrow"><svg class="icon"><use href="#i-book"></use></svg> Bien manger, avec plaisir</span><h1 id="recipes-title">Mes recettes <span class="title-accent">saines</span></h1><p>Des idées colorées, équilibrées et simples à réaliser pour tous les moments de la journée.</p></div>
+          <div class="page-hero-badge"><span>9</span><small>recettes<br>de saison</small></div>
+        </div>
+      </div>
+      <div class="container recipes-content">
+        <div class="recipe-toolbar card">
+          <div class="filter-group" id="recipeFilters" role="group" aria-label="Filtrer les recettes par catégorie">
+            <button class="filter-chip is-active" type="button" data-category="toutes" aria-pressed="true">Toutes</button>
+            <button class="filter-chip" type="button" data-category="petit-dejeuner" aria-pressed="false">Petit-déjeuner</button>
+            <button class="filter-chip" type="button" data-category="dejeuner-diner" aria-pressed="false">Déjeuner &amp; Dîner</button>
+            <button class="filter-chip" type="button" data-category="smoothies-collations" aria-pressed="false">Smoothies &amp; Collations</button>
+          </div>
+          <div class="recipe-search">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <label class="sr-only" for="recipeSearch">Rechercher une recette ou un ingrédient</label>
+            <input id="recipeSearch" type="search" placeholder="Une recette, un ingrédient…" autocomplete="off">
+          </div>
+        </div>
+        <div class="results-line"><p id="recipeResultsCount" aria-live="polite">9 recettes à découvrir</p><span>Filtrez selon vos envies du moment</span></div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <div class="empty-state card" id="recipeEmpty" hidden><span class="empty-icon"><svg class="icon"><use href="#i-search"></use></svg></span><h2>Aucune recette trouvée</h2><p>Essayez un autre ingrédient ou réinitialisez les filtres.</p><button class="button button-primary" type="button" id="resetRecipeFilters">Voir toutes les recettes</button></div>
+      </div>
+    </section>
+
+    <!-- 4. Sport -->
+    <section class="view" id="view-sport" data-panel="sport" aria-labelledby="sport-title" hidden>
+      <div class="page-hero">
+        <div class="container page-hero-inner">
+          <div><span class="eyebrow"><svg class="icon"><use href="#i-dumbbell"></use></svg> Bouger, à votre façon</span><h1 id="sport-title">L’espace <span class="title-accent">Sport</span></h1><p>Choisissez un mouvement adapté, suivez votre temps et progressez sans vous mettre de pression.</p></div>
+          <button class="button button-light" type="button" data-view="dashboard" data-focus="sportTrackerCard">Enregistrer une séance <svg class="icon"><use href="#i-arrow"></use></svg></button>
+        </div>
+      </div>
+      <div class="container sport-content">
+        <div class="sport-layout">
+          <aside class="timer-studio card" aria-labelledby="timer-title">
+            <div class="card-heading"><div><span class="eyebrow">Votre compagnon d’entraînement</span><h2 id="timer-title">Chronomètre &amp; Minuteur</h2></div><span class="summary-icon coral"><svg class="icon"><use href="#i-clock"></use></svg></span></div>
+            <div class="timer-tabs" role="tablist" aria-label="Type de minuteur">
+              <button class="timer-tab is-active" id="stopwatchTab" type="button" role="tab" aria-selected="true" aria-controls="stopwatchPanel" data-timer-tab="stopwatch">Chronomètre</button>
+              <button class="timer-tab" id="countdownTab" type="button" role="tab" aria-selected="false" aria-controls="countdownPanel" data-timer-tab="countdown" tabindex="-1">Minuteur</button>
+            </div>
+            <div class="timer-panel is-active" id="stopwatchPanel" role="tabpanel" aria-labelledby="stopwatchTab">
+              <div class="stopwatch-face"><span class="timer-face-label">TEMPS ÉCOULÉ</span><output id="stopwatchDisplay" class="time-display">00:00<span>,0</span></output><p id="stopwatchStatus">Prêt à démarrer</p></div>
+              <div class="timer-controls">
+                <button class="button button-primary" id="stopwatchStart" type="button"><svg class="icon"><use href="#i-play"></use></svg> Démarrer</button>
+                <button class="button button-soft" id="stopwatchLap" type="button" disabled><svg class="icon"><use href="#i-flag"></use></svg> Tour</button>
+                <button class="button button-text" id="stopwatchReset" type="button"><svg class="icon"><use href="#i-reset"></use></svg> Réinitialiser</button>
+              </div>
+              <div class="laps-section" id="lapsSection" hidden><h3>Tours intermédiaires</h3><ol class="lap-list" id="lapList"></ol></div>
+            </div>
+            <div class="timer-panel" id="countdownPanel" role="tabpanel" aria-labelledby="countdownTab" hidden>
+              <div class="countdown-face">
+                <div class="countdown-ring" id="countdownRing" style="--timer-progress: 0deg"><div><span class="timer-face-label">TEMPS RESTANT</span><output id="countdownDisplay" class="time-display">01:00</output></div></div>
+                <p id="countdownStatus" aria-live="polite">Choisissez votre durée</p>
+              </div>
+              <div class="preset-group" id="countdownPresets" role="group" aria-label="Durées rapides">
+                <button type="button" data-seconds="30">30 sec</button><button type="button" data-seconds="45">45 sec</button><button class="is-active" type="button" data-seconds="60">1 min</button><button type="button" data-seconds="180">3 min</button><button type="button" data-seconds="300">5 min</button>
+              </div>
+              <form class="custom-countdown" id="customCountdownForm"><label for="customSeconds">Durée personnalisée</label><div><div class="input-with-unit"><input id="customSeconds" type="number" min="1" max="3600" inputmode="numeric" placeholder="120"><span>sec</span></div><button class="button button-soft" type="submit">Définir</button></div></form>
+              <div class="timer-controls"><button class="button button-primary" id="countdownStart" type="button"><svg class="icon"><use href="#i-play"></use></svg> Démarrer</button><button class="button button-text" id="countdownReset" type="button"><svg class="icon"><use href="#i-reset"></use></svg> Réinitialiser</button></div>
+            </div>
+            <p class="micro-note timer-note"><svg class="icon"><use href="#i-sound"></use></svg> Un signal sonore doux vous préviendra à la fin du compte à rebours.</p>
+          </aside>
+
+          <div class="exercise-catalog">
+            <div class="section-heading exercise-heading"><span class="eyebrow">Catalogue de mouvements</span><h2>Trouvez votre séance</h2><p>Des exercices expliqués simplement, du plus intense au plus doux.</p></div>
+            <div class="filter-group exercise-filters" id="exerciseFilters" role="group" aria-label="Filtrer les exercices">
+              <button class="filter-chip is-active" type="button" data-exercise-category="toutes" aria-pressed="true">Tous</button>
+              <button class="filter-chip" type="button" data-exercise-category="cardio" aria-pressed="false">Cardio HIIT</button>
+              <button class="filter-chip" type="button" data-exercise-category="renforcement" aria-pressed="false">Renforcement</button>
+              <button class="filter-chip" type="button" data-exercise-category="mobilite" aria-pressed="false">Mobilité &amp; Étirements</button>
+              <button class="filter-chip" type="button" data-exercise-category="yoga" aria-pressed="false">Yoga doux</button>
+            </div>
+            <div class="exercise-grid" id="exerciseGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Détente et sommeil -->
+    <section class="view" id="view-detente" data-panel="detente" aria-labelledby="relax-title" hidden>
+      <div class="page-hero night-hero">
+        <div class="container page-hero-inner">
+          <div><span class="eyebrow"><svg class="icon"><use href="#i-moon"></use></svg> Ralentir pour mieux retrouver</span><h1 id="relax-title">Détente &amp; <span class="title-accent">Sommeil</span></h1><p>Respirez, relâchez les tensions et préparez votre corps à une nuit réparatrice.</p></div>
+          <div class="night-symbol" aria-hidden="true"><svg class="icon"><use href="#i-moon"></use></svg><span>✦</span><i>✦</i></div>
+        </div>
+      </div>
+      <div class="container relax-content">
+        <div class="relax-grid">
+          <article class="card breathing-card">
+            <div class="card-heading"><div><span class="eyebrow">Cohérence cardiaque</span><h2>Une respiration pour se recentrer</h2></div><span class="summary-icon lavender"><svg class="icon"><use href="#i-heart"></use></svg></span></div>
+            <p class="card-description">Inspirez pendant 5 secondes, puis expirez pendant 5 secondes. Installez-vous confortablement et laissez-vous guider.</p>
+            <div class="breathing-stage">
+              <div class="breath-orbit orbit-one"></div><div class="breath-orbit orbit-two"></div>
+              <div class="breath-orb" id="breathOrb"><div><svg class="icon"><use href="#i-leaf"></use></svg><strong id="breathLabel" aria-live="polite">Prêt·e à respirer</strong><span id="breathHint">5 s d’inspiration · 5 s d’expiration</span></div></div>
+            </div>
+            <div class="breath-stats"><div><strong id="breathCycles">0</strong><span>cycle accompli</span></div><div><strong id="breathPhaseTime">5 s</strong><span id="breathPhaseName">Inspirez</span></div></div>
+            <div class="breathing-controls"><button class="button button-primary" id="breathStart" type="button"><svg class="icon"><use href="#i-play"></use></svg> Démarrer</button><button class="button button-soft" id="breathStop" type="button" disabled><svg class="icon"><use href="#i-pause"></use></svg> Arrêter</button><button class="icon-button" id="breathReset" type="button" aria-label="Réinitialiser les cycles de respiration" title="Réinitialiser"><svg class="icon"><use href="#i-reset"></use></svg></button></div>
+          </article>
+
+          <article class="card sound-card">
+            <div class="card-heading"><div><span class="eyebrow">Ambiance sonore</span><h2>Un peu de calme sonore</h2></div><span class="summary-icon sage"><svg class="icon"><use href="#i-sound"></use></svg></span></div>
+            <p class="card-description">Laissez une ambiance douce vous accompagner. Le son est généré directement par votre navigateur.</p>
+            <div class="sound-visual" id="soundVisual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="sound-modes" id="soundModes" role="group" aria-label="Type d’ambiance sonore"><button class="filter-chip is-active" type="button" data-noise="pink" aria-pressed="true">Bruit rose</button><button class="filter-chip" type="button" data-noise="rain" aria-pressed="false">Pluie douce</button></div>
+            <button class="button button-primary button-full sound-play" id="noisePlayButton" type="button"><svg class="icon"><use href="#i-play"></use></svg> Lancer l’ambiance</button>
+            <div class="volume-control"><label for="noiseVolume"><svg class="icon"><use href="#i-sound"></use></svg> Volume</label><input id="noiseVolume" type="range" min="0" max="100" value="35"><output id="noiseVolumeValue" for="noiseVolume">35 %</output></div>
+            <p class="micro-note"><svg class="icon"><use href="#i-shield"></use></svg> Aucun fichier audio externe, aucun téléchargement.</p>
+          </article>
+        </div>
+
+        <article class="card sleep-calculator">
+          <div class="sleep-calculator-copy"><span class="eyebrow">Calculateur de cycles</span><h2>À quelle heure me coucher ?</h2><p>Indiquez votre heure de réveil souhaitée. Nous estimons vos heures d’endormissement en comptant des cycles d’environ 90 minutes, auxquelles s’ajoutent 15 minutes pour vous endormir.</p><div class="wake-input"><label for="wakeTime">Je souhaite me réveiller à</label><input id="wakeTime" type="time" value="07:00" required></div><p class="micro-note"><svg class="icon"><use href="#i-info"></use></svg> Ces estimations sont indicatives : les besoins de sommeil varient d’une personne à l’autre.</p></div>
+          <div class="sleep-results" id="sleepResults" aria-live="polite"></div>
+        </article>
+
+        <div class="section-heading centered sleep-tips-heading"><span class="eyebrow">Des habitudes qui font du bien</span><h2>Préparez une nuit plus sereine</h2><p>De petits rituels simples pour améliorer votre hygiène du sommeil.</p></div>
+        <div class="sleep-tips-grid">
+          <article class="sleep-tip card"><span class="tip-number">01</span><span class="tip-icon"><svg class="icon"><use href="#i-moon"></use></svg></span><h3>Des horaires réguliers</h3><p>Essayez de vous coucher et de vous lever à des heures proches chaque jour, même le week-end.</p></article>
+          <article class="sleep-tip card"><span class="tip-number">02</span><span class="tip-icon"><svg class="icon"><use href="#i-sun"></use></svg></span><h3>De la lumière le matin</h3><p>Profitez de la lumière naturelle dès le réveil pour aider votre horloge interne à se synchroniser.</p></article>
+          <article class="sleep-tip card"><span class="tip-number">03</span><span class="tip-icon"><svg class="icon"><use href="#i-bed"></use></svg></span><h3>Un cocon apaisant</h3><p>Une chambre fraîche, sombre et calme crée les conditions idéales pour un sommeil réparateur.</p></article>
+          <article class="sleep-tip card"><span class="tip-number">04</span><span class="tip-icon"><svg class="icon"><use href="#i-clock"></use></svg></span><h3>Une pause avant l’écran</h3><p>Éloignez les écrans au moins 30 minutes avant le coucher et choisissez une activité relaxante.</p></article>
+          <article class="sleep-tip card"><span class="tip-number">05</span><span class="tip-icon"><use href="#i-drop"></use></svg></span><h3>Boire avec mesure</h3><p>Répartissez votre hydratation dans la journée et limitez les boissons juste avant de dormir.</p></article>
+          <article class="sleep-tip card"><span class="tip-number">06</span><span class="tip-icon"><svg class="icon"><use href="#i-heart"></use></svg></span><h3>Un rituel personnel</h3><p>Quelques respirations, une lecture ou un étirement doux peuvent devenir votre signal de détente.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"></use></svg></span><div><strong>Alice Wellness</strong><p>Votre équilibre, au quotidien.</p></div></div>
+      <nav class="footer-nav" aria-label="Navigation de pied de page"><button type="button" data-view="dashboard">Tableau de bord</button><button type="button" data-view="recettes">Recettes</button><button type="button" data-view="sport">Sport</button><button type="button" data-view="detente">Détente &amp; Sommeil</button></nav>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="currentYear"></span> Alice Wellness. Prenez soin de vous, avec bienveillance.</p><p>Contenu informatif ne remplaçant pas un avis médical. Données conservées uniquement sur cet appareil.</p></div>
+  </footer>
+
+  <!-- Fenêtre modale du profil -->
+  <dialog class="modal profile-modal" id="profileModal" aria-labelledby="profileModalTitle">
+    <div class="modal-header"><div><span class="eyebrow">Votre espace, votre profil</span><h2 id="profileModalTitle">Ravi·e de vous rencontrer</h2></div><button class="icon-button modal-close" type="button" data-close-dialog="profileModal" aria-label="Fermer"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="profile-modal-body">
+      <div class="demo-panel"><span class="demo-avatar">A</span><div><strong>Envie de découvrir ?</strong><p>Connectez-vous avec le profil démo d’Alice.</p></div><button class="button button-soft" id="demoLoginButton" type="button">Essayer le compte démo</button></div>
+      <div class="form-divider"><span>ou créez votre profil</span></div>
+      <form id="profileForm">
+        <div class="form-row"><div class="field"><label for="profileFirstName">Votre prénom</label><input id="profileFirstName" name="firstName" type="text" placeholder="Ex. Camille" minlength="2" maxlength="30" autocomplete="given-name" required></div><div class="field"><label for="profileAge">Votre âge</label><input id="profileAge" name="age" type="number" min="13" max="110" inputmode="numeric" placeholder="Ex. 30" required></div></div>
+        <div class="field"><label for="profileGoal">Votre objectif bien-être</label><select id="profileGoal" name="goal" required><option value="">Choisissez votre objectif</option><option value="Remise en forme">Remise en forme</option><option value="Gestion du stress">Gestion du stress</option><option value="Meilleur sommeil">Meilleur sommeil</option><option value="Équilibre alimentaire">Équilibre alimentaire</option></select></div>
+        <p class="profile-error" id="profileError" role="alert" hidden></p>
+        <button class="button button-primary button-full" id="profileSubmitButton" type="submit">Créer mon profil <svg class="icon"><use href="#i-arrow"></use></svg></button>
+      </form>
+      <p class="privacy-note"><svg class="icon"><use href="#i-shield"></use></svg> Aucun compte serveur : votre profil et vos suivis restent dans le stockage local de votre navigateur.</p>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre modale réutilisable pour les recettes et les exercices -->
+  <dialog class="modal content-modal" id="contentModal" aria-labelledby="contentModalTitle">
+    <div class="modal-header"><div><span class="eyebrow" id="contentModalEyebrow">À savourer</span><h2 id="contentModalTitle">Recette</h2></div><button class="icon-button modal-close" type="button" data-close-dialog="contentModal" aria-label="Fermer"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="modal-body" id="contentModalBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="toast-icon"><svg class="icon"><use href="#i-check"></use></svg></span><span id="toastMessage"></span><button type="button" id="toastAction" hidden>Annuler</button><button class="toast-close" type="button" id="toastClose" aria-label="Fermer la notification"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+</body>
+</html>
