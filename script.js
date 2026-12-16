@@ -6,7 +6,29 @@
 
 (() => {
   "use strict";
-   function setSafeHTML(el, htmlString) {
+   function updateView(el, text, iconName, suffix) {
+    if (!el) return;
+    el.replaceChildren();
+    if (text) el.append(text);
+    if (iconName) {
+      const span = document.createElement("span");
+      span.style.display = "contents";
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "icon");
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS(ns, "use");
+      use.setAttribute("href", "#icon-" + iconName);
+      svg.append(use);
+      span.append(svg);
+      el.append(span);
+    }
+    if (suffix) {
+      const small = document.createElement("small");
+      small.textContent = suffix;
+      el.append(small);
+    }
+   }
     if (!el) return;
     const doc = new DOMParser().parseFromString(htmlString, "text/html");
     el.replaceChildren(...doc.body.childNodes);
@@ -115,7 +137,7 @@
     button.replaceChildren();
     const wrapper = document.createElement("span");
     wrapper.style.display = "contents";
-    setSafeHTML(wrapper, iconMarkup(iconName));
+    updateView(wrapper, "", iconName);
     const label = document.createElement("span");
     label.textContent = text;
     button.append(...wrapper.childNodes, label);
@@ -290,12 +312,12 @@
       $("#headerGoal").textContent = profile.goal;
       $("#dashboardFirstName").textContent = profile.firstName;
       $("#dashboardIntro").textContent = `Votre objectif du moment : ${profile.goal}. Avançons avec douceur.`;
-      setSafeHTML($("#homeProfileButton"), `Modifier mon profil ${iconMarkup("arrow")}`);
+      updateView($("#homeProfileButton"), "Modifier mon profil ", "arrow");
       $("#mobileProfileButton").textContent = "Modifier mon profil";
     } else {
       $("#dashboardFirstName").textContent = "bienvenue";
       $("#dashboardIntro").textContent = "Chaque petit geste compte. Voici votre point du jour.";
-      setSafeHTML($("#homeProfileButton"), `Créer mon profil ${iconMarkup("arrow")}`);
+      updateView($("#homeProfileButton"), "Créer mon profil ", "arrow");
       $("#mobileProfileButton").textContent = "Connexion / Créer mon profil";
     }
     const hour = new Date().getHours();
@@ -307,7 +329,7 @@
     $("#profileForm").reset();
     $("#profileError").hidden = true;
     $("#profileModalTitle").textContent = profile ? "Votre profil" : "Ravi·e de vous rencontrer";
-    setSafeHTML($("#profileSubmitButton"), profile ? `Enregistrer les modifications ${iconMarkup("check")}` : `Créer mon profil ${iconMarkup("check")}`);
+    updateView($("#profileSubmitButton"), profile ? "Enregistrer les modifications " : "Créer mon profil ", "check");
       ? `Enregistrer les modifications ${iconMarkup("check")}`
       : `Créer mon profil ${iconMarkup("arrow")}`;
     if (profile) {
@@ -393,8 +415,8 @@
     const globalProgress = Math.round(((waterProgress + sportProgress) / 2) * 100);
     $("#globalPercent").textContent = `${globalProgress} %`;
     $("#globalRing").style.setProperty("--ring-value", `${globalProgress * 3.6}deg`);
-    setSafeHTML($("#summaryWater"), `${formatNumber(waterAmount)} <small>ml</small>`);
-    setSafeHTML($("#summarySport"), `${formatNumber(todayMinutes)} <small>min</small>`);
+    updateView($("#summaryWater"), formatNumber(waterAmount) + " ", "", "ml");
+    updateView($("#summarySport"), formatNumber(todayMinutes) + " ", "", "min");
     $("#summarySportNote").textContent = todayMinutes >= DAILY_SPORT_GOAL
       ? "Objectif atteint, bravo !"
       : `Encore ${DAILY_SPORT_GOAL - todayMinutes} min pour votre objectif`;
@@ -412,7 +434,7 @@
     if (globalProgress >= 100) message = "Objectifs du jour atteints : savourez cet élan !";
     else if (globalProgress >= 50) message = "Vous êtes sur une belle lancée, continuez ainsi.";
     else if (globalProgress > 0) message = "Premiers pas faits : chaque geste vous rapproche de votre équilibre.";
-    setSafeHTML($("#overviewMessage"), iconMarkup("sparkles"));
+    updateView($("#overviewMessage"), "", "sparkles");
 $("#overviewMessage").append(" " + message);
   }
 
@@ -486,7 +508,7 @@ $("#overviewMessage").append(" " + message);
         const item = document.createElement("article");
         item.className = "session-item";
         const icon = document.createElement("span");
-        setSafeHTML(icon, iconMarkup("dumbbell"));
+        updateView(icon, "", "dumbbell");
         icon.innerHTML = iconMarkup("dumbbell");
         const copy = document.createElement("div");
         copy.className = "session-item-copy";
