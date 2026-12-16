@@ -1,0 +1,19 @@
+[package]
+name = "laggmaria73-blip/alice"
+version = "0.1.0"
+description = "Projet L1 MI"
+
+[[module]]
+name = "static-web-server"
+source = "wasmer/static-web-server@1"
+
+[[command]]
+name = "run"
+module = "static-web-server"
+runner = "wasi"
+
+[command.annotations.wasi]
+env = [
+  "SERVER_ROOT=/public",
+  "SERVER_SECURITY_HEADERS=true"
+]
