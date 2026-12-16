@@ -6,7 +6,11 @@
 
 (() => {
   "use strict";
-
+   function setSafeHTML(el, htmlString) {
+    if (!el) return;
+    const doc = new DOMParser().parseFromString(htmlString, "text/html");
+    el.replaceChildren(...doc.body.childNodes);
+   }
   // ---------------------------------------------------------
   // Utilitaires et stockage local
   // ---------------------------------------------------------
@@ -111,7 +115,7 @@
     button.replaceChildren();
     const wrapper = document.createElement("span");
     wrapper.style.display = "contents";
-    wrapper.innerHTML = iconMarkup(iconName);
+    setSafeHTML(wrapper, iconMarkup(iconName));
     const label = document.createElement("span");
     label.textContent = text;
     button.append(...wrapper.childNodes, label);
@@ -286,12 +290,12 @@
       $("#headerGoal").textContent = profile.goal;
       $("#dashboardFirstName").textContent = profile.firstName;
       $("#dashboardIntro").textContent = `Votre objectif du moment : ${profile.goal}. Avançons avec douceur.`;
-      $("#homeProfileButton").innerHTML = `Modifier mon profil ${iconMarkup("arrow")}`;
+      setSafeHTML($("#homeProfileButton"), `Modifier mon profil ${iconMarkup("arrow")}`);
       $("#mobileProfileButton").textContent = "Modifier mon profil";
     } else {
       $("#dashboardFirstName").textContent = "bienvenue";
       $("#dashboardIntro").textContent = "Chaque petit geste compte. Voici votre point du jour.";
-      $("#homeProfileButton").innerHTML = `Créer mon profil ${iconMarkup("arrow")}`;
+      setSafeHTML($("#homeProfileButton"), `Créer mon profil ${iconMarkup("arrow")}`);
       $("#mobileProfileButton").textContent = "Connexion / Créer mon profil";
     }
     const hour = new Date().getHours();
@@ -303,7 +307,7 @@
     $("#profileForm").reset();
     $("#profileError").hidden = true;
     $("#profileModalTitle").textContent = profile ? "Votre profil" : "Ravi·e de vous rencontrer";
-    $("#profileSubmitButton").innerHTML = profile
+    setSafeHTML($("#profileSubmitButton"), profile ? `Enregistrer les modifications ${iconMarkup("check")}` : `Créer mon profil ${iconMarkup("check")}`);
       ? `Enregistrer les modifications ${iconMarkup("check")}`
       : `Créer mon profil ${iconMarkup("arrow")}`;
     if (profile) {
@@ -389,8 +393,8 @@
     const globalProgress = Math.round(((waterProgress + sportProgress) / 2) * 100);
     $("#globalPercent").textContent = `${globalProgress} %`;
     $("#globalRing").style.setProperty("--ring-value", `${globalProgress * 3.6}deg`);
-    $("#summaryWater").innerHTML = `${formatNumber(waterAmount)} <small>ml</small>`;
-    $("#summarySport").innerHTML = `${formatNumber(todayMinutes)} <small>min</small>`;
+    setSafeHTML($("#summaryWater"), `${formatNumber(waterAmount)} <small>ml</small>`);
+    setSafeHTML($("#summarySport"), `${formatNumber(todayMinutes)} <small>min</small>`);
     $("#summarySportNote").textContent = todayMinutes >= DAILY_SPORT_GOAL
       ? "Objectif atteint, bravo !"
       : `Encore ${DAILY_SPORT_GOAL - todayMinutes} min pour votre objectif`;
@@ -408,7 +412,8 @@
     if (globalProgress >= 100) message = "Objectifs du jour atteints : savourez cet élan !";
     else if (globalProgress >= 50) message = "Vous êtes sur une belle lancée, continuez ainsi.";
     else if (globalProgress > 0) message = "Premiers pas faits : chaque geste vous rapproche de votre équilibre.";
-    $("#overviewMessage").innerHTML = `${iconMarkup("sparkles")} ${message}`;
+    setSafeHTML($("#overviewMessage"), iconMarkup("sparkles"));
+$("#overviewMessage").append(" " + message);
   }
 
   function renderWater() {
@@ -481,7 +486,7 @@
         const item = document.createElement("article");
         item.className = "session-item";
         const icon = document.createElement("span");
-        icon.className = "session-item-icon";
+        setSafeHTML(icon, iconMarkup("dumbbell"));
         icon.innerHTML = iconMarkup("dumbbell");
         const copy = document.createElement("div");
         copy.className = "session-item-copy";
